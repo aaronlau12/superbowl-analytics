@@ -1,0 +1,58 @@
+<!-- # Class: CIST 2747 Python Programming II
+# Term: Spring 2026
+# Instructor: Chris Bishop
+# Description: Solution to Data Visualization
+# Author: Aaron Lau
+#
+# By turning in this code, I Pledge:
+# 1. That I have completed the programming assignment independently.
+# 2. I have not copied the code from a student or any source.
+# 3. I have not given my code to any student. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Super Bowl Wins by Team</title>
+</head>
+<body>
+
+    <h1>Super Bowl Wins by Team</h1>
+
+    <form action="" method="post">
+        <label for="team">Select a team:</label>
+
+        <select name="team" id="team">
+            {% for team in teams %}
+                <option value="{{ team }}" {% if selected_team == team %}selected{% endif %}>
+                    {{ team }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    {% if selected_team %}
+        <h2>Details for {{ selected_team }}</h2>
+
+        <table border="1">
+            <tr>
+                <th>Date</th>
+                <th>SB</th>
+                <th>Winner</th>
+            </tr>
+
+            {% for row in team_data %}
+            <tr>
+                <td>{{ row['Date'] }}</td>
+                <td>{{ row['SB'] }}</td>
+                <td>{{ row['Winner'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+</html>

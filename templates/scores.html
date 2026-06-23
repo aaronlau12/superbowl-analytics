@@ -1,0 +1,36 @@
+<!-- # Class: CIST 2747 Python Programming II
+# Term: Spring 2026
+# Instructor: Chris Bishop
+# Description: Solution to Data Visualization
+# Author: Aaron Lau
+#
+# By turning in this code, I Pledge:
+# 1. That I have completed the programming assignment independently.
+# 2. I have not copied the code from a student or any source.
+# 3. I have not given my code to any student. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Super Bowl Scores by Year</title>
+</head>
+<body>
+
+  <h1>Super Bowl Scores by Year</h1>
+
+  <form action="" method="post">
+    <label for="year">Select a year: </label>
+    <input type="number" id="year" name='year' min="1967" max="2026">
+
+    <input type="submit" value="Submit">
+  </form>
+
+  {% if fig %}
+    {{ fig | safe }}
+  {% endif %}
+
+  <br>
+  <a href="/">Back to Home</a>
+
+</body>
+</html>
